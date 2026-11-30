@@ -7,6 +7,7 @@ import {
   ChevronDownIcon,
   Clock3Icon,
   CopyIcon,
+  CrownIcon,
   InboxIcon,
   MessageSquareIcon,
   MoreHorizontalIcon,
@@ -469,18 +470,27 @@ export function ScheduledTasksSettings(target: {
         {...setting("scheduled-tasks")}
         variant="plain"
         headerAction={
-          <Button
-            size="xs"
-            variant="ghost-muted"
-            disabled={!creationEnvironment}
-            onClick={() =>
-              creationEnvironment &&
-              setEditor({ environmentId: creationEnvironment.environmentId, task: null })
-            }
-          >
-            <PlusIcon className="size-3" />
-            <T>New task</T>
-          </Button>
+          <div className="flex items-center gap-1">
+            <Link to="/c-suite">
+              <Button size="xs" variant="ghost-muted">
+                <CrownIcon className="size-3" />
+                {/* oxlint-disable-next-line t3code/no-untranslated-copy -- KGU International executive brand stays English */}
+                <span>KGU C-Suite</span>
+              </Button>
+            </Link>
+            <Button
+              size="xs"
+              variant="ghost-muted"
+              disabled={!creationEnvironment}
+              onClick={() =>
+                creationEnvironment &&
+                setEditor({ environmentId: creationEnvironment.environmentId, task: null })
+              }
+            >
+              <PlusIcon className="size-3" />
+              <T>New task</T>
+            </Button>
+          </div>
         }
       >
         {scope.kind === "unavailable" ? (
